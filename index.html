@@ -289,12 +289,14 @@
     setTimeout(() => t.classList.remove('show'), 2200);
   }
 
+  // 한 번만 이동한다. 연달아 눌러도 1.5초 안에는 다시 이동하지 않는다.
+  let opening = false;
   function openLink(url) {
+    if (opening) return;
+    opening = true;
     showToast('Opening app...');
-    // 인스타 인앱브라우저에서 새 탭으로 열면 외부 브라우저/앱으로 이동
-    window.open(url, '_blank');
-    // fallback
-    setTimeout(() => { window.location.href = url; }, 300);
+    window.location.href = url;
+    setTimeout(() => { opening = false; }, 1500);
   }
 
   document.getElementById('btn-zomato').addEventListener('click', function(e) {
